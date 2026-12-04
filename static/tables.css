@@ -120,14 +120,11 @@
     max-width: 27px;
 }
 
-.parameterTable .column_DisplayText button{
+.parameterTable .column_KeyAttr button{
     position: absolute;
-    right: 2px;
-    top: 2px;
-}
-
-.parameterTable .column_DisplayText:hover button{
-    visibility:visible !important;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
 }
 
 .parameterTable .column_Encoding .faded{
@@ -341,6 +338,38 @@
 
 .issuesDisplay .bottomWindowHeader, .eagleTableDisplay .bottomWindowHeader{
     padding:11px;
+}
+
+.graphConfigSelectorWrapper{
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 4px;
+    color: #002349;
+    background-color: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.graphConfigSelectorWrapper:hover{
+    color: var(--hoverHighlight);
+}
+
+.graphConfigSelectorWrapper:has(.graphConfigSelector:focus-visible){
+    outline: 2px solid var(--hoverHighlight);
+}
+
+.graphConfigSelectorArrow{
+    font-size: 1.25em;
+    line-height: 1;
+}
+
+.graphConfigSelector{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+    cursor: pointer;
 }
 
 .closeBottomWindowBtn {
@@ -636,18 +665,12 @@
     padding: 0px;
 }
 
-#graph_configurations_table_sort_column{
-    width: 27px;
-    min-width: 27px;
-    max-width: 27px;
-}
-
 #graph_configurations_table_fields_column{
     width: 80px;
 }
 
 #graph_configurations_table_active_column{
-    width: 80px;
+    width: 56px;
 }
 
 #graph_configurations_table_actions_column{

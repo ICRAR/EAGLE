@@ -176,7 +176,18 @@
 
                                             <!-- ko if: ParameterTable.getActiveColumnVisibility().keyAttribute() -->
                                                 <td class='columnCell column_KeyAttr'>
-                                                    <!-- kept for now as we will need the space for the row drag handle -->
+                                                    <!-- ko if: Eagle.selectedLocation() === EagleFileType.Graph -->
+                                                        <!-- ko ifnot: $root.logicalGraph().getActiveGraphConfig()?.hasField($data) -->
+                                                        <button data-bind="click: function(){ParameterTable.requestAddField($data)}, disabled: !Setting.findValue(Setting.ALLOW_MODIFY_GRAPH_CONFIG) || ParameterTable.getCurrentParamValueReadonly($data), eagleTooltip:'Add Field to Graph Config', clickBubble:false">
+                                                            <i class="material-symbols-outlined">favorite_border</i>
+                                                        </button>
+                                                        <!-- /ko -->
+                                                        <!-- ko if: $root.logicalGraph().getActiveGraphConfig()?.hasField($data) -->
+                                                        <button data-bind="click: function(){ParameterTable.requestRemoveField($data)}, disabled: !Setting.findValue(Setting.ALLOW_MODIFY_GRAPH_CONFIG) || ParameterTable.getCurrentParamValueReadonly($data), eagleTooltip:'Remove Field from Graph Config', clickBubble:false">
+                                                            <i class="material-symbols-outlined filled">favorite</i>
+                                                        </button>
+                                                        <!-- /ko -->
+                                                    <!-- /ko -->
                                                 </td>
                                             <!-- /ko -->
 
@@ -185,18 +196,6 @@
                                             <!-- ko if: ParameterTable.getActiveColumnVisibility().displayText() -->
                                                 <td class='columnCell column_DisplayText' data-bind=" css: { selectedTableParameter: ParameterTable.isSelected('displayText', $data) }, eagleTooltip:description">
                                                     <input class="tableParameter selectionTargets tableFieldDisplayName" placeholder="New Parameter" type="string" data-bind="value: displayText, disabled: ParameterTable.getNodeLockedState($data) || !$data.isChangeable(), valueUpdate: ['afterkeydown', 'input'], click: function(event, data){ParameterTable.select($data.displayText(), 'displayText', $data, $index())}, event:{blur: function(){$(event.target).removeClass('newEmpty')} ,keyup: function(event, data){ParameterTable.select($data.displayText(), 'displayText', $data, $index())}}">
-                                                    <!-- ko if: Eagle.selectedLocation() === EagleFileType.Graph -->
-                                                        <!-- ko ifnot: $root.logicalGraph().getActiveGraphConfig()?.hasField($data) -->
-                                                        <button class="iconHoverEffect" data-bind="click: function(){ParameterTable.requestAddField($data)}, disabled: !Setting.findValue(Setting.ALLOW_MODIFY_GRAPH_CONFIG) || ParameterTable.getCurrentParamValueReadonly($data), eagleTooltip:'Add Field to Graph Config', style:{'visibility':'hidden'}, clickBubble:false">
-                                                            <i class="material-symbols-outlined">favorite_border</i>
-                                                        </button>
-                                                        <!-- /ko -->
-                                                        <!-- ko if: $root.logicalGraph().getActiveGraphConfig()?.hasField($data) -->
-                                                        <button class="iconHoverEffect" data-bind="click: function(){ParameterTable.requestRemoveField($data)}, disabled: !Setting.findValue(Setting.ALLOW_MODIFY_GRAPH_CONFIG) || ParameterTable.getCurrentParamValueReadonly($data), eagleTooltip:'Remove Field from Graph Config', style:{'visibility':'visible'}, clickBubble:false">
-                                                            <i class="material-symbols-outlined filled">favorite</i>
-                                                        </button>
-                                                        <!-- /ko -->
-                                                    <!-- /ko -->
                                                 </td>
                                             <!-- /ko -->
 
