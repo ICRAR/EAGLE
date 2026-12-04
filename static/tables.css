@@ -120,14 +120,11 @@
     max-width: 27px;
 }
 
-.parameterTable .column_DisplayText button{
+.parameterTable .column_KeyAttr button{
     position: absolute;
-    right: 2px;
-    top: 2px;
-}
-
-.parameterTable .column_DisplayText:hover button{
-    visibility:visible !important;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
 }
 
 .parameterTable .column_Encoding .faded{

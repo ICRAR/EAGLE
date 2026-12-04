@@ -85,9 +85,9 @@ newTut.newTutStep("Adding Graph Configuration Fields", "<em>Click to open the no
 .setWaitType(TutorialStepWait.Delay)
 .setDelayAmount(400)
 
-newTut.newTutStep("Setting Up Graph Configurations", "Lets flag the 'greet' field of who we are greeting as a graph configuration field. This button appears when hovering on the field name. <em>Click on the heart to flag this field as graph configuration field.</em>", function(){return $('.column_DisplayText button').first()})
+newTut.newTutStep("Setting Up Graph Configurations", "Lets flag the 'greet' field of who we are greeting as a graph configuration field. <em>Click on the heart to flag this field as graph configuration field.</em>", function(){return $('.column_KeyAttr button').first()})
 .setType(TutorialStepType.Press)
-.setPreFunction(function(){ParameterTable.openTable(EagleBottomWindowMode.NodeParameterTable, ParameterTableSelectType.Normal); setTimeout(function(){$('.column_DisplayText button').first().css('visibility','visible')},200)})
+.setPreFunction(function(){ParameterTable.openTable(EagleBottomWindowMode.NodeParameterTable, ParameterTableSelectType.Normal);})
 .setWaitType(TutorialStepWait.Delay)
 .setDelayAmount(700)
 .setBackPreFunction(function(){ParameterTable.openTable(EagleBottomWindowMode.NodeParameterTable, ParameterTableSelectType.Normal);})
@@ -151,10 +151,10 @@ newTut.newTutStep("Adding another field", "<em>Click on the File node named 'hel
 .setPreFunction(function(eagle:Eagle){eagle.resetEditor()})
 .setBackPreFunction(function(eagle:Eagle){eagle.resetEditor()})
 
-newTut.newTutStep("Adding another field", "<em>Click on the heart to flag the file path field as a graph configuration field.</em>", function(){return $('.column_DisplayText button').first()})
+newTut.newTutStep("Adding another field", "<em>Click on the heart to flag the file path field as a graph configuration field.</em>", function(){return $('.column_KeyAttr button').first()})
 .setType(TutorialStepType.Press)
-.setPreFunction(function(){ParameterTable.openTable(EagleBottomWindowMode.NodeParameterTable, ParameterTableSelectType.Normal); setTimeout(function(){$('.column_DisplayText button').first().css('visibility','visible')},200)})
-.setBackPreFunction(function(){ $('#bottomTabParamsTableSwitcher').trigger('click'); setTimeout(function(){$('.column_DisplayText button').first().click(); $('.column_DisplayText button').first().css('visibility','visible')},200)})
+.setPreFunction(function(){ParameterTable.openTable(EagleBottomWindowMode.NodeParameterTable, ParameterTableSelectType.Normal);})
+.setBackPreFunction(function(){ $('#bottomTabParamsTableSwitcher').trigger('click'); setTimeout(function(){$('.column_KeyAttr button').first().click();},200)})
 .setWaitType(TutorialStepWait.Delay)
 .setDelayAmount(700)
 
