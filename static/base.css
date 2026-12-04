@@ -1131,6 +1131,19 @@ select.form-control{
     filter: drop-shadow(2px 7px 10px #000);
 }
 
+.modal.custom-modal-size .modal-content{
+    position: relative;
+    width: 100%;
+    flex: none;
+    left: 50%;
+    margin-left: 0;
+    transform: translateX(-50%);
+}
+
+.modal.custom-modal-size .modal-dialog.modal-sm{
+    max-width: 400px;
+}
+
 @media only screen and (max-width: 1920px) {
     .modal-content {
         height:80vh;
@@ -1162,26 +1175,37 @@ select.form-control{
 }
 
 #confirmModal .modal-content{
-    height: 20vh;
+    position: relative;
+    height: auto;
+    max-height: calc(100vh - 20px);
+}
+
+#confirmModal .modal-header, #confirmModal .modal-body, #confirmModal .modal-footer{
+    position: static;
+}
+
+#confirmModal .modal-body{
+    height: auto !important;
+    min-height: 0;
+    overflow-wrap: anywhere;
 }
 
 #confirmModalDontShowAgain{
-    position: absolute;
-    bottom: 0px;
-    right: 40px;
+    position: static;
 }
 
 #confirmModalDontShowAgain p{
-    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 0;
 }
 
 #confirmModalDontShowAgain button{
     border: none;
     padding: 0px;
     background: none;
-    top: 55%;
-    transform: translateY(-50%);
-    position: absolute;
+    position: static;
 }
 
 #aboutModal .modal-content{
@@ -1227,6 +1251,10 @@ select.form-control{
 #messageModal .modal-content{
     height: 20vh;
     width:50vw
+}
+
+#messageModal.custom-modal-size .modal-content{
+    width: 100%;
 }
 
 #choiceModal .modal-content{

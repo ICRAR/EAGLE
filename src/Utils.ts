@@ -56,6 +56,7 @@ import { LogicalGraph } from './LogicalGraph';
 import {
     type GitCommitCallback,
     type GitCustomRepositoryCallback,
+    type ModalSize,
     Modals,
     type UserChoiceCallback,
     type UserConfirmCallback,
@@ -499,7 +500,8 @@ export class Utils {
         return fullFileName;
     }
 
-    static showUserMessage (title : string, message : string, html: boolean = false) : void {
+    static showUserMessage (title : string, message : string, html: boolean = false, size?: ModalSize) : void {
+        Modals.setSize('#messageModal', size, 'extra-large');
         $('#messageModalTitle').text(title);
         if (html) {
             $('#messageModalMessage').html(Utils.markdown2html(message));
@@ -752,8 +754,9 @@ export class Utils {
         };
     }
 
-    static requestUserString(title : string, message : string, defaultString: string, isPassword: boolean, validator?: UserStringValidator): Promise<string> {
+    static requestUserString(title : string, message : string, defaultString: string, isPassword: boolean, validator?: UserStringValidator, size?: ModalSize): Promise<string> {
         return new Promise((resolve, reject) => {
+            Modals.setSize('#inputModal', size, 'medium');
             $('#inputModalTitle').text(title);
             $('#inputModalMessage').html(Utils.markdown2html(message));
             $('#inputModalInput').attr('type', isPassword ? 'password' : 'text');
@@ -812,8 +815,9 @@ export class Utils {
         });
     }
 
-    static requestUserText(title : string, message : string, defaultText: string | null, readonly: boolean = false) : Promise<string> {
+    static requestUserText(title : string, message : string, defaultText: string | null, readonly: boolean = false, size?: ModalSize) : Promise<string> {
         return new Promise((resolve, reject) => {
+            Modals.setSize('#inputTextModal', size, 'large');
             $('#inputTextModalTitle').text(title);
             $('#inputTextModalMessage').html(Utils.markdown2html(message));
 
@@ -836,8 +840,9 @@ export class Utils {
         });
     }
 
-    static requestUserCode(language: "json"|"python"|"text", title: string, defaultText: string | null, readonly: boolean = false): Promise<string> {
+    static requestUserCode(language: "json"|"python"|"text", title: string, defaultText: string | null, readonly: boolean = false, size?: ModalSize): Promise<string> {
         return new Promise((resolve, reject) => {
+            Modals.setSize('#inputCodeModal', size, 'large');
             // set title
             $('#inputCodeModalTitle').text(title);
 
@@ -881,8 +886,9 @@ export class Utils {
         })
     }
 
-    static requestUserMarkdown(title: string, defaultText: string, editMode: boolean = false): Promise<string> {
+    static requestUserMarkdown(title: string, defaultText: string, editMode: boolean = false, size?: ModalSize): Promise<string> {
         return new Promise((resolve, reject) => {
+            Modals.setSize('#inputMarkdownModal', size, 'extra-large');
             $('#inputMarkdownModalTitle').text(title);
 
             // show or hide sections based on editMode
@@ -912,8 +918,9 @@ export class Utils {
         });
     }
 
-    static requestUserNumber(title : string, message : string, defaultNumber: number) : Promise<number> {
+    static requestUserNumber(title : string, message : string, defaultNumber: number, size?: ModalSize) : Promise<number> {
         return new Promise((resolve, reject) => {
+            Modals.setSize('#inputModal', size, 'medium');
             $('#inputModalTitle').text(title);
             $('#inputModalMessage').html(Utils.markdown2html(message));
             $('#inputModalInput').val(defaultNumber);
@@ -937,8 +944,9 @@ export class Utils {
     }
 
     // , callback : (completed : boolean, userChoiceIndex : number, userCustomString : string) => void
-    static async requestUserChoice(title : string, message : string, choices : string[], selectedChoiceIndex : number, allowCustomChoice : boolean, customChoiceText : string): Promise<string> {
+    static async requestUserChoice(title : string, message : string, choices : string[], selectedChoiceIndex : number, allowCustomChoice : boolean, customChoiceText : string, size?: ModalSize): Promise<string> {
         return new Promise((resolve, reject) => {
+            Modals.setSize('#choiceModal', size, 'medium');
             $('#choiceModalTitle').text(title);
             $('#choiceModalMessage').html(Utils.markdown2html(message));
             $('#choiceModalCustomChoiceText').text(customChoiceText);
@@ -990,8 +998,9 @@ export class Utils {
         });
     }
 
-    static async requestUserConfirm(title : string, message : string, affirmativeAnswer : string, negativeAnswer : string, confirmSetting: Setting | undefined): Promise<boolean> {
+    static async requestUserConfirm(title : string, message : string, affirmativeAnswer : string, negativeAnswer : string, confirmSetting: Setting | undefined, size: ModalSize = 'small'): Promise<boolean> {
         return new Promise((resolve, _reject) => {
+            Modals.setSize('#confirmModal', size, 'small');
             $('#confirmModalTitle').text(title);
             $('#confirmModalMessage').html(Utils.markdown2html(message));
             $('#confirmModalAffirmativeAnswer').text(affirmativeAnswer);
@@ -1022,8 +1031,9 @@ export class Utils {
         });
     }
 
-    static async requestUserOptions(title: string, message: string, option0: string, option1: string, option2: string, defaultOptionIndex: number): Promise<string> {
+    static async requestUserOptions(title: string, message: string, option0: string, option1: string, option2: string, defaultOptionIndex: number, size?: ModalSize): Promise<string> {
         return new Promise((resolve, _reject) => {
+            Modals.setSize('#optionsModal', size, 'medium');
             $('#optionsModalTitle').text(title);
             $('#optionsModalMessage').html(Utils.markdown2html(message));
             $('#optionsModalOption0').text(option0);
