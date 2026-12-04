@@ -1038,7 +1038,7 @@ export class Utils {
             $('#optionsModalMessage').html(Utils.markdown2html(message));
             $('#optionsModalOption0').text(option0);
             $('#optionsModalOption1').text(option1);
-            $('#optionsModalOption2').text(option2);
+            $('#optionsModalOption2').text(option2).toggleClass('d-none', option2 === '');
 
             $('#optionsModalOption0').toggleClass('btn-primary', defaultOptionIndex === 0);
             $('#optionsModalOption0').toggleClass('btn-secondary', defaultOptionIndex !== 0);
