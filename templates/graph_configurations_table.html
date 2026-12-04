@@ -34,7 +34,6 @@
             <table class="eagleTableWrapper" id="graphConfigurationsTableWrapper">
                 <thead>
                     <tr>
-                        <th id="graph_configurations_table_sort_column" data-bind="eagleTooltip:''" data-bs-placement="top"></th>
                         <th id="graph_configurations_table_active_column" data-bind="eagleTooltip:''" data-bs-placement="top">Active</th>
                         <th id="graph_configurations_table_name_column" data-bind="eagleTooltip:''" data-bs-placement="top">Name</th>
                         <th id="graph_configurations_table_description_column" data-bind="eagleTooltip:''" data-bs-placement="top">Description</th>
@@ -45,10 +44,6 @@
                 <tbody>
                     <!-- ko foreach: Array.from(logicalGraph().graphConfigs().values()) -->
                         <tr data-bind="attr: {'id' : 'tableRow_'+$data.fileInfo().name}, css: {activeConfig: $data.id() === $root.logicalGraph().activeGraphConfigId()}">
-<!-- drag handle -->
-                            <td class='columnCell column-sort'>
-                                <!-- kept for now as we will need the space for the row drag handle -->
-                            </td>
 <!-- active config -->
                             <td class='columnCell column-active'>
                                 <button class="iconHoverEffect" type="button" data-bind="click: function(){$root.logicalGraph().toggleActiveGraphConfig($data.getId());}">

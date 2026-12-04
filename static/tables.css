@@ -665,18 +665,12 @@
     padding: 0px;
 }
 
-#graph_configurations_table_sort_column{
-    width: 27px;
-    min-width: 27px;
-    max-width: 27px;
-}
-
 #graph_configurations_table_fields_column{
     width: 80px;
 }
 
 #graph_configurations_table_active_column{
-    width: 80px;
+    width: 56px;
 }
 
 #graph_configurations_table_actions_column{
