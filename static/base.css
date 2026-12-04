@@ -1174,17 +1174,18 @@ select.form-control{
     z-index: 1056;
 }
 
-#confirmModal .modal-content{
+#confirmModal .modal-content, #optionsModal .modal-content{
     position: relative;
     height: auto;
     max-height: calc(100vh - 20px);
 }
 
-#confirmModal .modal-header, #confirmModal .modal-body, #confirmModal .modal-footer{
+#confirmModal .modal-header, #confirmModal .modal-body, #confirmModal .modal-footer,
+#optionsModal .modal-header, #optionsModal .modal-body, #optionsModal .modal-footer{
     position: static;
 }
 
-#confirmModal .modal-body{
+#confirmModal .modal-body, #optionsModal .modal-body{
     height: auto !important;
     min-height: 0;
     overflow-wrap: anywhere;

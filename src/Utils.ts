@@ -1031,9 +1031,9 @@ export class Utils {
         });
     }
 
-    static async requestUserOptions(title: string, message: string, option0: string, option1: string, option2: string, defaultOptionIndex: number, size?: ModalSize): Promise<string> {
+    static async requestUserOptions(title: string, message: string, option0: string, option1: string, option2: string, defaultOptionIndex: number, size: ModalSize = 'small'): Promise<string> {
         return new Promise((resolve, _reject) => {
-            Modals.setSize('#optionsModal', size, 'medium');
+            Modals.setSize('#optionsModal', size, 'small');
             $('#optionsModalTitle').text(title);
             $('#optionsModalMessage').html(Utils.markdown2html(message));
             $('#optionsModalOption0').text(option0);
