@@ -727,14 +727,28 @@ export class LogicalGraph {
         this.graphConfigs().delete(config.getId());
         this.graphConfigs.valueHasMutated();
 
-        // if the removed graph config is also the active config, then we need to unset the active config
+        // if the removed graph config is also the active config, activate the first remaining one,
+        // or create a new default config if none are left (same as creating a new config)
         if (this.activeGraphConfigId() === config.getId()){
-            this.activeGraphConfigId(null);
+            const remaining = Array.from(this.graphConfigs().values());
+            if (remaining.length > 0){
+                this.setActiveGraphConfig(remaining[0].getId());
+            } else {
+                const c: GraphConfig = new GraphConfig();
+                c.fileInfo().name = 'newConfig';
+                c.fileInfo().type = EagleFileType.GraphConfig;
+                c.fileInfo().schemaVersion = SchemaVersion.V4;
+                c.fileInfo().readonly = false;
+                c.fileInfo().graphLocation = this.fileInfo().location.clone();
+                this.graphConfigs().set(c.getId(), c);
+                this.graphConfigs.valueHasMutated();
+                this.setActiveGraphConfig(c.getId());
+            }
         }
 
         // create undo snapshot
         const eagle: Eagle = Eagle.getInstance();
-        eagle.undo().pushSnapshot(eagle, "Removed graph configuration " + name);
+        eagle.undo().pushSnapshot(eagle, "Removed graph configuration " + config.fileInfo().name);
 
         // check graph
         eagle.checkEagle();
