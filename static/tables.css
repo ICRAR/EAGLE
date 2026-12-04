@@ -340,6 +340,38 @@
     padding:11px;
 }
 
+.graphConfigSelectorWrapper{
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 4px;
+    color: #002349;
+    background-color: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.graphConfigSelectorWrapper:hover{
+    color: var(--hoverHighlight);
+}
+
+.graphConfigSelectorWrapper:has(.graphConfigSelector:focus-visible){
+    outline: 2px solid var(--hoverHighlight);
+}
+
+.graphConfigSelectorArrow{
+    font-size: 1.25em;
+    line-height: 1;
+}
+
+.graphConfigSelector{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
 .closeBottomWindowBtn {
     position: absolute;
     top: 27px;

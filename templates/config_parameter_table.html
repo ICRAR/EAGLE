@@ -2,7 +2,24 @@
 <div class="eagleTableDisplay parameterTable" tabindex="-1" role="dialog" aria-labelledby="parameterTableTitle">
     <div class="bottomWindowHeaderWrap" data-bind="click: function(){ParameterTable.resetSelection()}">
         <h5 class="bottomWindowHeader">
-            Graph Attributes Configuration Table: <span data-bind="html: $root.logicalGraph().getActiveGraphConfig() ? $root.logicalGraph().getActiveGraphConfig()?.getNameHTML() : '(No selection)'"></span>
+            Graph Attributes Configuration Table:
+            <span class="graphConfigSelectorWrapper">
+                <span data-bind="text: $root.logicalGraph().getActiveGraphConfig()?.fileInfo().name || '(No selection)'"></span>
+                <i class="material-symbols-outlined graphConfigSelectorArrow">arrow_drop_down</i>
+                <select
+                    class="graphConfigSelector"
+                    aria-label="Active graph configuration"
+                    data-bind="
+                        options: Array.from($root.logicalGraph().graphConfigs().values()),
+                        optionsText: function(config) { return config.fileInfo().name; },
+                        optionsValue: function(config) { return config.getId(); },
+                        optionsCaption: '(No selection)',
+                        value: $root.logicalGraph().activeGraphConfigId,
+                        valueAllowUnset: true,
+                        event: { change: function() { $root.logicalGraph().setActiveGraphConfig($element.value || null); } }
+                    ">
+                </select>
+            </span>
         </h5>
 
         <div class="header-center">
