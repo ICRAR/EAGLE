@@ -25,7 +25,22 @@ export type UserChoiceCallback = (completed: boolean, choice: string) => void;
 export type GitCommitCallback = (completed: boolean, location: FileLocation, commitMessage: string) => void;
 export type GitCustomRepositoryCallback = (completed: boolean, repositoryService: RepositoryService, repositoryName: string, repositoryBranch: string) => void;
 
+/** Bootstrap dialog sizes accepted by the shared modal request methods. */
+export type ModalSize = "small" | "medium" | "large" | "extra-large";
+
 export class Modals {
+    static setSize(modalSelector: string, size: ModalSize | undefined, defaultSize: ModalSize): void {
+        const modal = $(modalSelector);
+        const sizeClasses: Record<ModalSize, string> = {
+            "small": "modal-sm",
+            "medium": "",
+            "large": "modal-lg",
+            "extra-large": "modal-xl",
+        };
+        modal.toggleClass('custom-modal-size', typeof size !== 'undefined');
+        modal.find('.modal-dialog').removeClass('modal-sm modal-lg modal-xl').addClass(sizeClasses[size ?? defaultSize]);
+    }
+
     static init(eagle : Eagle) : void {
         // #inputModal - requestUserInput()
         $('#inputModal .modal-footer button.affirmativeBtn').on('click', function(event){

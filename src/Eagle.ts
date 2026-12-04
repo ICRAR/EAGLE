@@ -2914,14 +2914,9 @@ export class Eagle {
             "A graph is already active. How would you like to load this graph?",
             "Add as Subgraph",
             "Replace Active Graph",
-            "Cancel",
+            "",
             1
         );
-
-        // Cancel if the user chooses to cancel
-        if (userOption === "Cancel") {
-            return;
-        }
 
         // Replace the active graph if the user chooses that option
         if (userOption === "Replace Active Graph") {
