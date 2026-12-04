@@ -35,10 +35,10 @@
                 <thead>
                     <tr>
                         <th id="graph_configurations_table_sort_column" data-bind="eagleTooltip:''" data-bs-placement="top"></th>
+                        <th id="graph_configurations_table_active_column" data-bind="eagleTooltip:''" data-bs-placement="top">Active</th>
                         <th id="graph_configurations_table_name_column" data-bind="eagleTooltip:''" data-bs-placement="top">Name</th>
                         <th id="graph_configurations_table_description_column" data-bind="eagleTooltip:''" data-bs-placement="top">Description</th>
                         <th id="graph_configurations_table_fields_column" data-bind="eagleTooltip:''" data-bs-placement="top">Fields</th>
-                        <th id="graph_configurations_table_active_column" data-bind="eagleTooltip:''" data-bs-placement="top">Active</th>
                         <th id="graph_configurations_table_actions_column" data-bind="eagleTooltip:''" data-bs-placement="top">Actions</th>
                     </tr>
                 </thead>
@@ -48,6 +48,13 @@
 <!-- drag handle -->
                             <td class='columnCell column-sort'>
                                 <!-- kept for now as we will need the space for the row drag handle -->
+                            </td>
+<!-- active config -->
+                            <td class='columnCell column-active'>
+                                <button class="iconHoverEffect" type="button" data-bind="click: function(){$root.logicalGraph().toggleActiveGraphConfig($data.getId());}">
+                                    <i class="material-symbols-outlined md-18" data-bind="visible: $data.id() === $root.logicalGraph().activeGraphConfigId()">radio_button_checked</i>
+                                    <i class="material-symbols-outlined md-18" data-bind="hidden:  $data.id() === $root.logicalGraph().activeGraphConfigId()">radio_button_unchecked</i>
+                                </button>
                             </td>
 <!-- config name -->
                             <td class='columnCell column-name'>
@@ -60,13 +67,6 @@
 <!-- number of fields -->
                             <td class='columnCell column-fields'>
                                 <input class="tableParameter" readonly type="string" data-bind="value: $data.numFields(), eagleTooltip: 'number of fields added to the graph configuration'">
-                            </td>
-<!-- active config -->
-                            <td class='columnCell column-active'>
-                                <button class="iconHoverEffect" type="button" data-bind="click: function(){$root.logicalGraph().toggleActiveGraphConfig($data.getId());}">
-                                    <i class="material-symbols-outlined md-18" data-bind="visible: $data.id() === $root.logicalGraph().activeGraphConfigId()">radio_button_checked</i>
-                                    <i class="material-symbols-outlined md-18" data-bind="hidden:  $data.id() === $root.logicalGraph().activeGraphConfigId()">radio_button_unchecked</i>
-                                </button>
                             </td>
 <!-- actions -->
                             <td class='columnCell column-actions'>
