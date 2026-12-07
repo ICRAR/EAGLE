@@ -31,7 +31,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Cache pip packages
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: ~/.cache/pip
           key: ${{ runner.os }}-pip-${{ hashFiles('.github/workflows/playwright.yml') }}
@@ -50,7 +50,7 @@ jobs:
           node node_modules/typescript/bin/tsc --version
           node node_modules/typescript/bin/tsc
       - name: Cache Playwright browsers
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: ~/.cache/ms-playwright
           key: ${{ runner.os }}-playwright-${{ matrix.browser }}-chromium-${{ hashFiles('package-lock.json') }}
