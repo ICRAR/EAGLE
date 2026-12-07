@@ -34,15 +34,15 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/pip
-          key: ${{ runner.os }}-pip-${{ hashFiles('setup.py') }}
-      - name: PIP install
+          key: ${{ runner.os }}-pip-${{ hashFiles('.github/workflows/playwright.yml') }}
+      - name: Install Python dependencies
+        # Install runtime dependencies directly instead of `pip install .`.
+        # Building the eagleServer wheel would run setup.py's npm/tsc build hook,
+        # which is not needed for this test job and requires a global tsc.
         run: |
           python -m pip install --upgrade pip
-          pip install .
-          pip install setuptools
+          pip install flask pygithub python-gitlab certifi
       - name: Install npm dependencies
-        # Runs after `pip install .`, whose setup.py build step reinstalls node_modules with --only=production,
-        # stripping devDependencies (e.g. @playwright/test); reinstall with devDependencies afterwards.
         run: npm ci --include=dev
       - name: Compile Typescript
         # Invoke the script directly rather than via npx, which can otherwise fetch a mismatched copy from the registry.
@@ -59,7 +59,9 @@ jobs:
         # Chromium is installed in every job because Playwright may use its headless shell during test startup.
         run: node node_modules/@playwright/test/cli.js install --with-deps chromium ${{ matrix.browser }}
       - name: Start server
-        run: python eagleServer/eagleServer.py -t /tmp --debug &
+        # Run as a module so the repository root is on sys.path and `config.config` is importable
+        # without installing the eagleServer package.
+        run: python -m eagleServer.eagleServer -t /tmp --debug &
       - name: Run Playwright tests
         run: node node_modules/@playwright/test/cli.js test --project=${{ matrix.browser }}
       - uses: actions/upload-artifact@v7
